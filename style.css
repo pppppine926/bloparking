@@ -3,8 +3,8 @@
 .lot{transform:perspective(1600px) rotateX(9deg);transform-origin:center}.field{perspective:1600px;background:linear-gradient(145deg,#a3c9ea,#77a4cc);padding-bottom:21px}.cabinet{background:linear-gradient(#74a5d2,#4676a2);box-shadow:0 6px 0 #354e6b,0 13px 22px #334c6826}.cabtop{background:linear-gradient(165deg,#5c96e7,#386db1)}#board{background-color:#a1adb4;background-image:linear-gradient(to right,transparent calc(100% - 1.5px),#e0e5e7 0),linear-gradient(to bottom,transparent calc(100% - 1.5px),#e0e5e7 0),linear-gradient(125deg,#ced5d7,#aab6ba);background-size:calc(100% / var(--size)) calc(100% / var(--size)),calc(100% / var(--size)) calc(100% / var(--size)),100% 100%;box-shadow:0 6px 0 #526576,0 9px 8px #314b644d,inset 2px 3px 7px #33475740}.car img{width:100%;height:100%;display:block;pointer-events:none}.car.stopping,.car.driving-out{pointer-events:none;z-index:3;animation:drive var(--duration) forwards}.car.stopping{animation-timing-function:cubic-bezier(.4,0,.25,1)}.car.driving-out{animation-timing-function:ease-in}
 /* The road and its parking area share a camera angle and one collision plane. */
 .field{padding:0;background:#b7c99b;perspective:none}
-.scene-view{position:relative;aspect-ratio: .75;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:repeating-linear-gradient(82deg,#d8d9bf 0 40px,#c4c9ac 42px 44px,#dcdec6 46px 86px);border-block:3px solid #455149}
-.world{width:100%;aspect-ratio:.75;display:grid;place-items:center;padding:9% 0;min-height:100%;background:linear-gradient(16deg,#92ae70 6%,transparent 6.4%);container-type:inline-size}
+.scene-view{position:relative;aspect-ratio: .75;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#76d548;border-block:3px solid #455149}
+.world{width:100%;aspect-ratio:.75;display:grid;place-items:center;padding:9% 0;min-height:100%;background:#76d548 url("pictures/game/park-meadow.svg") repeat 0 0 / clamp(170px,48%,330px) auto;container-type:inline-size}
 .lot{position:relative;width:77%;transform:rotate(8deg);background:#53544d;border:2px solid #eeeede;box-shadow:0 3px 0 #697263,0 5px 8px #3a402f45;padding:var(--lane-padding);border-radius:3px}
 #board{aspect-ratio:auto;border-radius:0;border:2px solid #f3f2e6;background:#b9b8ac;background-image:linear-gradient(135deg,#c2c0b4,#afafa4);box-shadow:inset 2px 3px 0 #8b8b80;overflow:visible;touch-action:pan-x pan-y pinch-zoom}
 .lot::before,.lot::after{content:"";position:absolute;left:43%;height:3.6%;width:14%;background:repeating-linear-gradient(to bottom,#f4f4e9 0% 14%,transparent 14% 28%);pointer-events:none}
@@ -69,3 +69,38 @@
 @keyframes merge-to-road{0%{transform:translate(0,0)}100%{transform:translate(var(--travel-x),var(--travel-y))}}
 
 .scene-view{touch-action:pan-x pan-y pinch-zoom}.world{user-select:none}.exit-gate i{left:0;width:100%}
+
+/* Phone shell: the map scrolls independently; play controls stay within the viewport. */
+:root{--forest:#244d43;--mint:#c7edaf;--edge:#c6d5c9}
+body{background-color:#dfe9e0;background-image:radial-gradient(#becfc0 1px,transparent 1px);color:#233d34}
+.phone{max-width:480px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:#f6f8f2;box-shadow:0 0 44px #244d431a;overflow:hidden}
+.appbar{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;border:0;background:transparent}
+.phone button,dialog button{border-color:#b6c9bb;box-shadow:none;color:#244d43}
+#settings{width:44px;height:44px;padding:0}
+#home,#play{width:100%;max-width:none;margin:0;min-height:0;flex:1}
+#home{padding:16px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
+.home-hero{isolation:isolate;position:relative;overflow:hidden;border-radius:20px;background:#244d43;color:white;min-height:192px;padding:23px;display:flex;flex-direction:column;align-items:start;justify-content:space-between}
+.hero-copy h1{font-size:32px;margin:0;letter-spacing:1px}.hero-copy p{font-size:14px;color:#d4e8d8;margin:5px 0 12px}
+.hero-art{position:absolute;z-index:-1;right:-2%;top:-17%;width:42%;height:140%;background:#586763;transform:rotate(-22deg);border-inline:4px solid #b8c8a9}
+.hero-art::before{content:"";position:absolute;left:49%;top:0;bottom:0;width:3px;background:repeating-linear-gradient(#eee7be 0 12px,transparent 12px 21px)}
+.hero-art img{position:absolute;width:55%;height:29%;object-fit:contain;transform:rotate(90deg);filter:drop-shadow(2px 3px 1px #142d274d)}.hero-art img:first-child{left:0;top:19%}.hero-art img+img{right:0;top:53%}
+#start,.main-btn{background:var(--mint);border:0;border-radius:11px;color:#234333;font-weight:850;min-height:44px;padding:0 20px}
+.map-heading,.stage,.play-stats,.pref-line,.result-options{display:flex;align-items:center}.map-heading{justify-content:space-between;margin:22px 0 11px}.map-heading h2{margin:0;font-size:20px}.map-heading span,.dimensions{color:#597366;font-size:13px}
+.home-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.map-tile{display:grid;grid-template-columns:auto 1fr;gap:0 9px;text-align:left;justify-content:stretch;border:1px solid var(--edge);background:white;padding:11px;border-radius:12px;min-height:65px}.map-tile b{grid-row:span 3;align-self:center;color:#51745b;font:800 21px monospace}.map-tile span{font-size:14px}.map-tile small{color:#577662;font-size:12px}.map-tile .earned{color:#a57518}.map-tile:disabled{opacity:.64;background:#eef1eb}
+#play{display:flex;flex-direction:column;padding:0}.play-bottom{flex:none}
+.stage-title{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;margin:0;text-align:center;font:900 18px/1.15 "Yuanti SC","YouYuan",ui-rounded,"PingFang SC",sans-serif;letter-spacing:.045em;color:#285547;-webkit-text-stroke:.35px currentColor;white-space:nowrap}
+.stage-index{font-size:12px;color:#5d7967;letter-spacing:.12em}
+@media(max-width:390px){.stage-title{position:static;transform:none;flex:1}}
+.play-stats{flex-direction:column;align-items:flex-start;gap:1px;font-size:13px;line-height:1.2;color:#567062}.play-stats b{font:800 17px monospace;color:#253f34}
+.play-stats #stars{display:flex;gap:2px;--star-fill:#ffda65;--star-edge:#b07a34;--star-ink:#6b472a;--star-cheek:#ff9f81}
+#stars svg{width:19px;height:19px}
+#stars[data-rank="1"] svg:nth-child(n+2),#stars[data-rank="2"] svg:last-child{--star-fill:#e1e6db;--star-edge:#9cab9c;--star-cheek:transparent;--star-ink:transparent}
+#play>.field{flex:1;min-height:0}.scene-view{height:100%;width:100%;max-height:none;aspect-ratio:auto;border-block:1px solid #9eaf97}
+.play-bottom{padding:7px 14px calc(10px + env(safe-area-inset-bottom));background:#f8faf5}.play-bottom #tip{font-size:13px;line-height:1.45;margin:0 0 7px;color:#52685a}.actions button{min-height:46px;background:#fff;font-size:15px}.actions #hint{background:#e0efc5}
+dialog{max-height:85dvh;overflow:auto;width:min(380px,calc(100vw - 32px));border:1px solid var(--edge);border-radius:18px;box-shadow:0 10px 35px #243a3030;color:#264539}
+dialog::backdrop{background:#1b30287d}.pref-line,.music-setting{justify-content:space-between;margin:0;padding:13px 0;gap:8px;border:none;border-bottom:1px solid #e1e9df;border-radius:0;background:white;font-size:15px}.pref-line button{padding:6px 16px}.pref-line [aria-checked=true]{background:#d9efc7}.music-setting select{max-width:63%;background:#f6f8f3}.main-btn{width:100%;margin-top:16px}.result-options{justify-content:center;gap:10px;margin-top:10px}.result-options button{min-height:40px;padding:0 15px}
+.car.refreshed::after{content:"";position:absolute;inset:3%;border:2px solid #f6d254;border-radius:9px;pointer-events:none;animation:refresh-flash 1.2s ease-out forwards}
+@keyframes refresh-flash{0%,35%{opacity:1}100%{opacity:0}}
+
+.turn-badge{position:absolute;right:1%;top:0;z-index:2;pointer-events:none;background:#ffda66;color:#283b32;border:1px solid #745e29;border-radius:5px;padding:0 3px;font:bold 14px/1.15 sans-serif;animation:turn-badge 2.4s forwards}
+@keyframes turn-badge{0%,80%{opacity:1}100%{opacity:0}}

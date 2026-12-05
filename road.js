@@ -83,12 +83,6 @@ function createExitRoad(lot,board,gate,onLeave){
       pending.push({id,s:entry(car,level),family:vehicleFamily(car,id),length:car.length,breadth:car.breadth??1,cols:level.cols,el,onMerge});
       if(!frame){lastTime=performance.now();frame=requestAnimationFrame(update)}
     },
-    recall(id){
-      const v=cars.get(id);
-      if(!v)return;
-      v.el.remove();cars.delete(id);
-      if(gateCar===id){gateCar=null;gateDelay=.16;gate.classList.remove('open')}
-    },
     clear(){
       cancelAnimationFrame(frame);frame=0;
       for(const v of cars.values())v.el.remove();

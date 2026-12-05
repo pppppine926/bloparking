@@ -33,6 +33,32 @@
     return {exits:true,distance};
   }
   function canExit(level,remaining,id){return remaining.has(id)&&drive(level,remaining,id).exits}
+  const opposite={U:'D',D:'U',L:'R',R:'L'};
+  function refreshPlan(level,remaining){
+    const pending=new Set(remaining), required=[], optional=[];
+    // Removing a car can only open lanes. Record an exit order, preferring
+    // the existing headings; when stuck, free one car from its other end.
+    const reversed={...level,cars:level.cars.map(car=>({...car,dir:opposite[car.dir]}))};
+    while(pending.size){
+      let progressed=false;
+      for(const id of pending){
+        if(!canExit(level,pending,id))continue;
+        if(canExit(reversed,pending,id))optional.push(id);
+        pending.delete(id);
+        progressed=true;
+      }
+      if(progressed)continue;
+      const id=[...pending].find(i=>canExit(reversed,pending,i));
+      if(id===undefined)break;
+      required.push(id);
+      pending.delete(id);
+    }
+    // An immediately clear reverse lane is also safe at that car's turn in
+    // the recorded order. Prefer turning cars that are currently blocked.
+    const candidates=[...remaining].filter(id=>
+      !canExit(level,remaining,id)&&canExit(reversed,remaining,id));
+    return [...new Set([...required,...candidates,...optional])].slice(0,8);
+  }
   function stars(errors){return errors===0?3:errors<=2?2:1}
-  root.Puzzle={directions,footprint,drive,canExit,stars};
+  root.Puzzle={directions,footprint,drive,canExit,stars,opposite,refreshPlan};
 })(typeof window==='undefined'?globalThis:window);

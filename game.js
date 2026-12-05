@@ -1,11 +1,10 @@
 const $=s=>document.querySelector(s);
-const icons={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',flag:'<path d="M4 21V3h15v12H4"/><path fill="currentColor" stroke="none" d="M5 4h4v4H5zm8 0h4v4h-4zM9 8h4v4H9z"/>',chart:'<path d="M3 20h18M5 16v-5h3v5zm6 0V6h3v10zm6 0V3h3v13z"/>',hand:'<path d="M8 12V5a2 2 0 014 0v6-2c0-2 3-2 3 0v2c0-2 3-2 3 0 1-1 3 0 3 2l-1 5-3 3h-6l-7-7c-1-2 1-4 3-2l2 2"/>',reset:'<path d="M4 11a8 8 0 111 6M4 4v7h7"/>',undo:'<path d="M9 4l-6 6 6 6M4 10h10q7 0 7 9"/>',bulb:'<path d="M8 15a7 7 0 118 0l-1 3H9zM10 21h4"/>',play:'<path fill="currentColor" d="m7 4 13 8-13 8z"/>',sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/>',mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>'};
+const icons={settings:'<path d="M9 3h6l.7 2.7 2.5 1 2.3 1.2-1.1 3 .1 2.2 1 2.8-2.6 1.5-2.1.8-.8 2.8H9l-.8-2.8-2.1-.8L3.5 16l1-2.8v-2.4l-1-2.7L6 6.6l2.3-.9z"/><circle cx="12" cy="12" r="3"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',flag:'<path d="M4 21V3h15v12H4"/><path fill="currentColor" stroke="none" d="M5 4h4v4H5zm8 0h4v4h-4zM9 8h4v4H9z"/>',chart:'<path d="M3 20h18M5 16v-5h3v5zm6 0V6h3v10zm6 0V3h3v13z"/>',hand:'<path d="M8 12V5a2 2 0 014 0v6-2c0-2 3-2 3 0v2c0-2 3-2 3 0 1-1 3 0 3 2l-1 5-3 3h-6l-7-7c-1-2 1-4 3-2l2 2"/>',reset:'<path d="M4 11a8 8 0 111 6M4 4v7h7"/>',refresh:'<path d="M3 10a9 9 0 0115-5l3 3m0-5v5h-5M21 14a9 9 0 01-15 5l-3-3m0 5v-5h5"/>',bulb:'<path d="M8 15a7 7 0 118 0l-1 3H9zM10 21h4"/>',play:'<path fill="currentColor" d="m7 4 13 8-13 8z"/>',sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/>',mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>'};
 function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[n]+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-const bun='<g shape-rendering="crispEdges"><path fill="#344251" d="M6 2h6v3h2v7h3V4h2V1h6v3h1v9h-2v3h3v3h2v9h-3v3H8v-2H4v-3H2v-8h3v-4h3v-2H6z"/><path fill="#d5dbe1" d="M8 4h3v3h1v8h7V6h2V3h3v9h-2v5h3v3h2v6h-3v3H9v-2H6v-3H4v-5h3v-3h4v-3H9V9H8z"/><path fill="#fafbff" d="M7 18h5v-2h8v2h4v3h-2v5H10v-2H6v-4h1z"/><path fill="#ffa6b6" d="M9 5h2v6H9zm12 0h2v7h-2zM6 23h4v2H6zm16 0h4v2h-4z"/><path fill="#343b49" d="M10 19h3v4h-3zm9 0h3v4h-3zm-5 5h4v2h-4z"/></g>';
-document.querySelectorAll('.rabbit').forEach(e=>e.innerHTML='<svg viewBox="0 0 32 32">'+bun+'</svg>');
-let index=0, remaining=new Set(), moves=[], errors=0, won=false, started=false;
+let index=0, remaining=new Set(), errors=0, won=false;
 const driving=new Map(), waiting=new Set();
+let refreshQueued=false;
 let best={}, unlocked=0;
 try {
   best=JSON.parse(localStorage.nuotutuClearErrors||'{}')||{};
@@ -24,12 +23,12 @@ function place(el,x,y,w,h){
 }
 function stats(){
   const rank=Puzzle.stars(errors);
-  $('#remaining').textContent=num(remaining.size+road.count);$('#errors').textContent=num(errors);
-  $('#stars').textContent='★'.repeat(rank)+'☆'.repeat(3-rank);
-  $('#rating').textContent='零失误三星 · 1–2 次二星';
-  $('#undo').disabled=!moves.length||driving.size>0||won;
+  $('#remaining').textContent=num(remaining.size+road.count);
+  $('#stars').dataset.rank=rank;
+  $('#stars').setAttribute('aria-label','预计 '+rank+' 星，零失误三星，1 至 2 次失误二星');
+  $('#refresh').disabled=!remaining.size||refreshQueued||won;
+  $('#refreshLabel').textContent=refreshQueued?'待刷新':'刷新';
   $('#hint').disabled=driving.size>0||!remaining.size||won;
-  $('#start').hidden=started;
 }
 function render(){
   board.replaceChildren();
@@ -85,13 +84,17 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
 cameraView.addEventListener('click',e=>{
   if(suppressClick&&e.detail){e.stopPropagation();suppressClick=false;}
 },true);
-function load(i,active=true){
+function clearRound(){
+
   for(const motion of driving.values())clearTimeout(motion.timer);
-  road.clear();driving.clear();waiting.clear();gameAudio.clearTraffic();index=i;started=active;won=false;
+  refreshQueued=false;road.clear();driving.clear();waiting.clear();gameAudio.clearTraffic();
+}
+function load(i){
+  clearRound();index=i;won=false;
+  $('#home').hidden=true;$('#play').hidden=false;$('#playStats').hidden=false;$('.stage-title').hidden=false;
   lot={cols:LEVELS[i].cols,rows:LEVELS[i].rows,cars:LEVELS[i].cars.map(car=>({...car}))};
-  remaining=new Set(level().cars.keys());moves=[];errors=0;
-  $('#levelNo').textContent=$('#levelTitle').textContent=num(i+1);$('#name').textContent=names[i];
-  $('#size').textContent=level().cols+' × '+level().rows;
+  remaining=new Set(level().cars.keys());errors=0;
+  $('#levelTitle').textContent=num(i+1);$('#name').textContent=names[i];
   const widest=Math.max(...lot.cars.map(car=>car.breadth??1));
   const laneCells=widest+.25;
   const laneFraction=laneCells/(lot.cols+2*laneCells);
@@ -99,7 +102,7 @@ function load(i,active=true){
   world.style.setProperty('--lane-padding',77*laneFraction+'%');
   world.style.setProperty('--gate-width',100*laneFraction+'%');
   lot.minWorld=Math.ceil((lot.cols+2*laneCells)*32/.77);
-  board.style.aspectRatio=lot.cols+' / '+lot.rows;setZoom(1,true);board.setAttribute('aria-label',$('#size').textContent+' 停车场');
+  board.style.aspectRatio=lot.cols+' / '+lot.rows;setZoom(1,true);board.setAttribute('aria-label',lot.cols+' × '+lot.rows+' 停车场');
   $('#tip').textContent='可连续点击多辆车发车。车辆沿环路行驶，从左上角闸机依次离场。';render();
 }
 function emitExhaust(el,dx,dy,cell){
@@ -161,7 +164,6 @@ function overlaps(a,b){
 }
 function attempt(id,el){
   if(won||driving.has(id)||waiting.has(id)||!remaining.has(id))return;
-  started=true;
   const car=level().cars[id],{dx,dy}=Puzzle.directions[car.dir];
   const {distance,exits,blockerId}=Puzzle.drive(level(),remaining,id);
   const area=sweptArea(car,distance);
@@ -179,7 +181,7 @@ function attempt(id,el){
   }
   const motion={area,blockerId,timer:null};
   driving.set(id,motion);
-  moves.push({id,x:car.x,y:car.y});stats();
+  stats();
   const duration=exits?500:Math.min(500,180+55*distance);
   const cell=dx?board.clientWidth/level().cols:board.clientHeight/level().rows;
   gameAudio.engine(duration,exits,id);
@@ -208,6 +210,10 @@ function attempt(id,el){
       button.classList.remove('waiting');
       attempt(next,button);
     }
+    if(refreshQueued&&!driving.size&&!waiting.size){
+      refreshQueued=false;
+      if(remaining.size)refreshCars();
+    }
     stats();
   }
   motion.timer=setTimeout(()=>{
@@ -224,34 +230,76 @@ function finishExit(){
   tone('win');victory();
 }
 $('#reset').onclick=()=>{tone();load(index)};
-$('#start').onclick=()=>{tone();started=true;stats();board.scrollIntoView({block:'nearest',behavior:'smooth'})};
-$('#undo').onclick=()=>{
-  if(!moves.length||driving.size>0||won)return;
-  tone();const {id,x,y}=moves.pop();road.recall(id);Object.assign(lot.cars[id],{x,y});remaining.add(id);render();$('#tip').textContent='上一辆兔兔车已返回，已记录的失误保留。';
+function refreshCars(){
+  const flipped=Puzzle.refreshPlan(lot,remaining);
+  for(const id of flipped)lot.cars[id].dir=Puzzle.opposite[lot.cars[id].dir];
+  render();
+  for(const id of flipped){
+    const button=board.querySelector('[data-id="'+id+'"]');
+    button.classList.add('refreshed');
+    const badge=document.createElement('span');
+    badge.className='turn-badge';badge.textContent=Puzzle.directions[lot.cars[id].dir].arrow;
+    badge.setAttribute('aria-hidden','true');button.append(badge);
+  }
+  const ready=flipped.find(id=>Puzzle.canExit(lot,remaining,id))??
+    [...remaining].find(id=>Puzzle.canExit(lot,remaining,id));
+  if(ready!==undefined)board.querySelector('[data-id="'+ready+'"]').classList.add('selected');
+  $('#tip').textContent='已调头 '+flipped.length+' 辆车。'+(ready!==undefined?'蓝框车辆现在可以直接出库。':'点击提示查看下一步。');
+}
+$('#refresh').onclick=()=>{
+  if(won||!remaining.size||refreshQueued)return;
+  tone();
+  if(driving.size||waiting.size){
+    refreshQueued=true;stats();
+    $('#tip').textContent='已收到刷新，当前车辆就位后自动调头。';
+    return;
+  }
+  refreshCars();
 };
 $('#hint').onclick=()=>{
   if(driving.size||won)return;
   tone();const id=[...remaining].find(i=>Puzzle.canExit(level(),remaining,i));
   board.querySelector('.selected')?.classList.remove('selected');
-  if(id===undefined){$('#tip').textContent='暂时没有可直接出库的车辆，可以撤销上一次移动。';return;}
+  if(id===undefined){$('#tip').textContent='暂时没有可直接出库的车辆，可点击刷新调整车辆方向。';return;}
   board.querySelector('[data-id="'+id+'"]').classList.add('selected');
   $('#tip').textContent='这辆车可以直接出库。';
 };
 function soundIcon(){
-  const muted=gameAudio.muted;
-  $('#sound').innerHTML='<i>'+icon(muted?'mute':'sound')+'</i>';
-  $('#sound').setAttribute('aria-label',muted?'开启音效':'关闭音效');
+  const on=!gameAudio.muted;
+  $('#sound').textContent=on?'开启':'关闭';
+  $('#sound').setAttribute('aria-checked',String(on));
 }
 $('#sound').onclick=()=>{gameAudio.setMuted(!gameAudio.muted);soundIcon();tone()};
 $('#music').value=gameAudio.track;
 $('#music').onchange=e=>gameAudio.setTrack(e.target.value);
-const modal=$('#modal');function show(html,mandatory=false){$('#dialogBody').innerHTML=html;modal.oncancel=e=>{if(mandatory)e.preventDefault()};if(!modal.open)modal.showModal()}
-function levels(){tone();show('<h2>关卡选择</h2><div class="levelgrid">'+LEVELS.map((l,i)=>{let open=i<=unlocked;return '<button data-level="'+i+'" '+(open?'':'disabled')+'>第 '+num(i+1)+' 关<small>'+(best[i]!=null?'★'.repeat(Puzzle.stars(best[i])):open?'已解锁':'已锁定')+'</small></button>'}).join('')+'</div><button class="modalbtn" id="back">返回</button>');$('#back').onclick=()=>{tone();modal.close();if(won)victory()};document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{tone();modal.close();load(+b.dataset.level)});if(won)modal.oncancel=e=>{e.preventDefault();victory()}}
-$('#levels').onclick=levels;
-function victory(){
-  const last=index===LEVELS.length-1;
-  show('<div class="wonstars">'+'★'.repeat(Puzzle.stars(errors))+'</div><h2>'+(last?'全部通关！':'停车场清空啦！')+'</h2><p>'+level().cars.length+' 辆兔兔车全部出库，本关失误 '+errors+' 次。</p><button id="again" class="modalbtn">再玩一次</button><button id="next" class="primary modalbtn">'+(last?'关卡选择':'下一关')+'</button>',true);
-  $('#again').onclick=()=>{tone();modal.close();load(index)};
-  $('#next').onclick=()=>{tone();modal.close();if(last)levels();else load(index+1)};
+$('#settings').onclick=()=>{tone();$('#preferences').showModal()};
+$('#closeSettings').onclick=()=>{tone();$('#preferences').close()};
+
+const modal=$('#modal');
+function home(){
+  clearRound();
+  $('#play').hidden=true;$('#playStats').hidden=true;$('.stage-title').hidden=true;$('#home').hidden=false;
+  const complete=Object.keys(best).length;
+  $('#progress').textContent=complete+' / '+LEVELS.length+' 已通关';
+  $('#start').textContent=complete===LEVELS.length?'重玩第一关':unlocked?'继续闯关 · 第 '+num(Math.min(unlocked+1,LEVELS.length))+' 关':'开始闯关';
+  $('#levelList').innerHTML=LEVELS.map((l,i)=>{
+    const open=i<=unlocked,done=best[i]!=null,rank=done?Puzzle.stars(best[i]):0;
+    const status=done?'★'.repeat(rank)+'☆'.repeat(3-rank):open?'可挑战':'未解锁';
+    return '<button class="map-tile" '+(open?'':'disabled')+' data-level="'+i+'"><b>'+num(i+1)+'</b><span>'+names[i]+'</span><small>'+l.cols+' × '+l.rows+'</small><small class="'+(done?'earned':'')+'">'+status+'</small></button>';
+  }).join('');
 }
-soundIcon();load(0,false);
+$('#levelList').onclick=e=>{
+  const tile=e.target.closest('[data-level]');
+  if(tile&&!tile.disabled){tone();load(Number(tile.dataset.level))}
+};
+$('#start').onclick=()=>{tone();load(Object.keys(best).length===LEVELS.length?0:Math.min(unlocked,LEVELS.length-1))};
+function victory(){
+  if($('#preferences').open)$('#preferences').close();
+  const last=index===LEVELS.length-1,rank=Puzzle.stars(errors);
+  $('#dialogBody').innerHTML='<div class="wonstars">'+'★'.repeat(rank)+'☆'.repeat(3-rank)+'</div><h2 id="resultTitle">'+(last?'全部通关！':'停车场清空啦！')+'</h2><p>第 '+num(index+1)+' 关 · '+lot.cars.length+' 辆已离场 · '+errors+' 次失误</p><button class="main-btn" id="next">'+(last?'返回首页':'下一关')+'</button><div class="result-options"><button id="again">再玩一次</button>'+(last?'':'<button id="returnHome">返回首页</button>')+'</div>';
+  modal.oncancel=e=>e.preventDefault();modal.showModal();
+  $('#again').onclick=()=>{tone();modal.close();load(index)};
+  $('#next').onclick=()=>{tone();modal.close();if(last)home();else load(index+1)};
+  if(!last)$('#returnHome').onclick=()=>{tone();modal.close();home()};
+}
+soundIcon();home();
