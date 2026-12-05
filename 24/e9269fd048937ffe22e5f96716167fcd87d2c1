@@ -1,0 +1,24 @@
+index.html
+  s_cf4188f9fe2b44::t_4c709505d369ce 7
+audio.js
+  s_cf4188f9fe2b44::t_4c709505d369ce 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24e9269fd048937ffe22e5f96716167fcd87d2c1",
+  "prompts": {},
+  "sessions": {
+    "s_cf4188f9fe2b44": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b37-6837-7a00-8003-312da156c795",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4c709505d369ce": 21
+  }
+}
