@@ -1,0 +1,32 @@
+style.css
+  s_cf4188f9fe2b44::t_a7e58a675fc53f 119
+  s_cf4188f9fe2b44::t_8ea87d7ea2396e 89-90,101-102,104-109,113-117
+  s_cf4188f9fe2b44::t_2d7a031df3a8aa 18,76,99
+  s_cf4188f9fe2b44::t_bdac0be028a442 16-17,95-98,100,103,110-112,118
+game.js
+  s_cf4188f9fe2b44::t_bdac0be028a442 24-28,292,304
+index.html
+  s_cf4188f9fe2b44::t_bdac0be028a442 6,13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c9c9aa1cb7d139f14c723bb6227ef5ed41a910b7",
+  "prompts": {},
+  "sessions": {
+    "s_cf4188f9fe2b44": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b37-6837-7a00-8003-312da156c795",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2d7a031df3a8aa": 28,
+    "t_8ea87d7ea2396e": 29,
+    "t_a7e58a675fc53f": 30,
+    "t_bdac0be028a442": 30
+  }
+}
