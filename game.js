@@ -21,6 +21,11 @@ function place(el,x,y,w,h){
   const cw=100/level().cols,ch=100/level().rows;
   Object.assign(el.style,{left:x*cw+'%',top:y*ch+'%',width:w*cw+'%',height:h*ch+'%'});
 }
+const bunnyIcons='<i aria-hidden="true"></i>'.repeat(3);
+$('#stars').innerHTML=bunnyIcons;
+function ratingMarkup(rank){
+  return '<span class="bunny-rating" role="img" aria-label="'+rank+' 星" data-rank="'+rank+'">'+bunnyIcons+'</span>';
+}
 function stats(){
   const rank=Puzzle.stars(errors);
   $('#remaining').textContent=num(remaining.size+road.count);
@@ -284,7 +289,7 @@ function home(){
   $('#start').textContent=complete===LEVELS.length?'重玩第一关':unlocked?'继续闯关 · 第 '+num(Math.min(unlocked+1,LEVELS.length))+' 关':'开始闯关';
   $('#levelList').innerHTML=LEVELS.map((l,i)=>{
     const open=i<=unlocked,done=best[i]!=null,rank=done?Puzzle.stars(best[i]):0;
-    const status=done?'★'.repeat(rank)+'☆'.repeat(3-rank):open?'可挑战':'未解锁';
+    const status=done?ratingMarkup(rank):open?'可挑战':'未解锁';
     return '<button class="map-tile" '+(open?'':'disabled')+' data-level="'+i+'"><b>'+num(i+1)+'</b><span>'+names[i]+'</span><small>'+l.cols+' × '+l.rows+'</small><small class="'+(done?'earned':'')+'">'+status+'</small></button>';
   }).join('');
 }
@@ -296,7 +301,7 @@ $('#start').onclick=()=>{tone();load(Object.keys(best).length===LEVELS.length?0:
 function victory(){
   if($('#preferences').open)$('#preferences').close();
   const last=index===LEVELS.length-1,rank=Puzzle.stars(errors);
-  $('#dialogBody').innerHTML='<div class="wonstars">'+'★'.repeat(rank)+'☆'.repeat(3-rank)+'</div><h2 id="resultTitle">'+(last?'全部通关！':'停车场清空啦！')+'</h2><p>第 '+num(index+1)+' 关 · '+lot.cars.length+' 辆已离场 · '+errors+' 次失误</p><button class="main-btn" id="next">'+(last?'返回首页':'下一关')+'</button><div class="result-options"><button id="again">再玩一次</button>'+(last?'':'<button id="returnHome">返回首页</button>')+'</div>';
+  $('#dialogBody').innerHTML='<div class="wonstars">'+ratingMarkup(rank)+'</div><h2 id="resultTitle">'+(last?'全部通关！':'停车场清空啦！')+'</h2><p>第 '+num(index+1)+' 关 · '+lot.cars.length+' 辆已离场 · '+errors+' 次失误</p><button class="main-btn" id="next">'+(last?'返回首页':'下一关')+'</button><div class="result-options"><button id="again">再玩一次</button>'+(last?'':'<button id="returnHome">返回首页</button>')+'</div>';
   modal.oncancel=e=>e.preventDefault();modal.showModal();
   $('#again').onclick=()=>{tone();modal.close();load(index)};
   $('#next').onclick=()=>{tone();modal.close();if(last)home();else load(index+1)};
