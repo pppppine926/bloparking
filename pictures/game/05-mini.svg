@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="paint" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b7eb86"/><stop offset=".19" stop-color="#83cc53"/>
+      <stop offset=".68" stop-color="#69b849"/><stop offset="1" stop-color="#478c38"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#526976"/><stop offset=".56" stop-color="#283e4a"/><stop offset="1" stop-color="#223440"/>
+    </linearGradient>
+  </defs>
+  <!-- Short-wheelbase hatchback, viewed from above with the nose pointing up. -->
+  <g fill="#303637">
+    <rect x="13" y="19" width="8" height="17" rx="3"/><rect x="75" y="19" width="8" height="17" rx="3"/>
+    <rect x="13" y="61" width="8" height="17" rx="3"/><rect x="75" y="61" width="8" height="17" rx="3"/>
+  </g>
+  <path fill="#386e32" d="M16 28Q16 7 33 5Q48 2 63 5Q80 7 80 28V71Q80 88 67 91Q48 95 29 91Q16 88 16 71Z"/>
+  <path fill="url(#paint)" d="M17 26Q18 8 33 6Q48 3 63 6Q78 9 79 26V67Q80 82 66 86Q48 89 30 86Q16 82 17 67Z"/>
+  <path d="M34 7Q48 5 62 7" fill="none" stroke="#44703e" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff6c7" stroke="#64855c" stroke-width="1.4">
+    <ellipse cx="26" cy="15" rx="5.3" ry="6.3" transform="rotate(25 26 15)"/>
+    <ellipse cx="70" cy="15" rx="5.3" ry="6.3" transform="rotate(-25 70 15)"/>
+  </g>
+  <path fill="url(#glass)" d="M23 31Q23 26 29 25Q48 20 67 25Q73 26 73 31L70 44Q48 38 26 44Z"/>
+  <path fill="#abcad1" opacity=".58" d="M26 29Q43 23 58 25Q41 26 26 33Z"/>
+  <g fill="#344947"><path d="M20 38L25 48L24 66L20 69Z"/><path d="M76 38L71 48L72 66L76 69Z"/></g>
+  <path fill="#afe48d" d="M26 46Q48 40 70 46L69 65Q49 70 27 65Z"/>
+  <path fill="#c2edaa" d="M27 47Q46 42 67 46Q46 44 28 50Z"/>
+  <path fill="url(#glass)" d="M25 68Q48 73 71 68L69 77Q48 83 27 77Z"/>
+  <g fill="#da5645"><rect x="20" y="78" width="6" height="7" rx="2"/><rect x="70" y="78" width="6" height="7" rx="2"/></g>
+  <path d="M34 88Q48 91 62 88" fill="none" stroke="#536051" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#6fb94a" stroke="#548740"><rect x="11" y="35" width="8" height="5" rx="2"/><rect x="77" y="35" width="8" height="5" rx="2"/></g>
+</svg>
