@@ -5,7 +5,7 @@ const gameAudio=(()=>{
   player.loop=true;
   player.preload='none';
   player.volume=.75;
-  let track='sunny',muted=false,activated=false,ctx,noiseBuffer;
+  let track='colorNight',muted=false,activated=false,ctx,noiseBuffer;
   const voices=new Set();
   try{
     const saved=localStorage.nuotutuMusic;
