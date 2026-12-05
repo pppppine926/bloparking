@@ -1,0 +1,30 @@
+audio.js
+  h_9b2c8c777734fa 1-113
+cars.js
+  h_9b2c8c777734fa 1-17
+engine.js
+  h_9b2c8c777734fa 1-38
+game.js
+  h_9b2c8c777734fa 1-257
+index.html
+  h_9b2c8c777734fa 1-8
+levels.js
+  h_9b2c8c777734fa 1-12
+pictures/game/05-mini.svg
+  h_9b2c8c777734fa 1-32
+road.js
+  h_9b2c8c777734fa 1-98
+style.css
+  h_9b2c8c777734fa 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5f252a0b5afa6b754a46bcdba77087e947bb9fd",
+  "prompts": {},
+  "humans": {
+    "h_9b2c8c777734fa": {
+      "author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  }
+}
