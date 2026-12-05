@@ -1,0 +1,49 @@
+index.html
+  s_cf4188f9fe2b44::t_8c638a0942974a 1-3,13-15,17,19-21
+  s_cf4188f9fe2b44::t_73805f3ccb7858 6-11
+  s_cf4188f9fe2b44::t_695cb79ad9b394 4-5,12,16
+  s_cf4188f9fe2b44::t_35ee152c0890a5 18
+style.css
+  s_cf4188f9fe2b44::t_695cb79ad9b394 78-79,89-90
+  s_cf4188f9fe2b44::t_73805f3ccb7858 77,91-97
+  s_cf4188f9fe2b44::t_35ee152c0890a5 104-106
+  s_cf4188f9fe2b44::t_edd299742f0c80 6-7
+  s_cf4188f9fe2b44::t_8c638a0942974a 72-76,80-88,98-101
+  s_cf4188f9fe2b44::t_6f6bfeb156707d 102-103
+game.js
+  s_cf4188f9fe2b44::t_6f6bfeb156707d 2,5,96,184,234-236,263
+  s_cf4188f9fe2b44::t_73805f3ccb7858 27,94,281
+  s_cf4188f9fe2b44::t_0532737de50354 97
+  s_cf4188f9fe2b44::t_695cb79ad9b394 26,105,288
+  s_cf4188f9fe2b44::t_8c638a0942974a 28,87-88,91-93,268-270,275-280,282-287,289-295,297-300,302-303,305
+  s_cf4188f9fe2b44::t_35ee152c0890a5 7,29-30,90,213-216,233,237-257
+pictures/game/park-meadow.svg
+  s_cf4188f9fe2b44::t_edd299742f0c80 1-56
+engine.js
+  s_cf4188f9fe2b44::t_6f6bfeb156707d 36-61,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "084f8a25706910f4d8a1ca28f7bd56c1523a3684",
+  "prompts": {},
+  "sessions": {
+    "s_cf4188f9fe2b44": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b37-6837-7a00-8003-312da156c795",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0532737de50354": 22,
+    "t_35ee152c0890a5": 25,
+    "t_695cb79ad9b394": 26,
+    "t_6f6bfeb156707d": 24,
+    "t_73805f3ccb7858": 27,
+    "t_8c638a0942974a": 22,
+    "t_edd299742f0c80": 23
+  }
+}
