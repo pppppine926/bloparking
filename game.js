@@ -41,7 +41,7 @@ function render(){
     const car=level().cars[id],{label}=Puzzle.directions[car.dir];
     const el=document.createElement('button');
     el.className='car dir-'+car.dir;
-    const family=vehicleFamily(car,id);
+    const family=car.family;
     el.dataset.id=id;el.setAttribute('aria-label',family.name+' '+(id+1)+'，朝'+label);
     const {width,height}=Puzzle.footprint(car);
     place(el,car.x,car.y,width,height);
@@ -97,7 +97,7 @@ function clearRound(){
 function load(i){
   clearRound();index=i;won=false;
   $('#home').hidden=true;$('#play').hidden=false;$('#playStats').hidden=false;$('.stage-title').hidden=false;
-  lot={cols:LEVELS[i].cols,rows:LEVELS[i].rows,cars:LEVELS[i].cars.map(car=>({...car}))};
+  lot={cols:LEVELS[i].cols,rows:LEVELS[i].rows,cars:LEVELS[i].cars.map((car,id)=>({...car,family:vehicleFamily(car,id,i+1)}))};
   remaining=new Set(level().cars.keys());errors=0;
   $('#levelTitle').textContent=num(i+1);$('#name').textContent=names[i];
   const widest=Math.max(...lot.cars.map(car=>car.breadth??1));

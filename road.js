@@ -80,7 +80,7 @@ function createExitRoad(lot,board,gate,onLeave){
     get count(){return cars.size},
     join(id,car,level,onMerge){
       const el=document.createElement('img');el.className='road-car';el.alt='';el.draggable=false;
-      pending.push({id,s:entry(car,level),family:vehicleFamily(car,id),length:car.length,breadth:car.breadth??1,cols:level.cols,el,onMerge});
+      pending.push({id,s:entry(car,level),family:car.family,length:car.length,breadth:car.breadth??1,cols:level.cols,el,onMerge});
       if(!frame){lastTime=performance.now();frame=requestAnimationFrame(update)}
     },
     clear(){
