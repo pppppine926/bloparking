@@ -1,0 +1,28 @@
+cars.js
+  s_cf4188f9fe2b44::t_b10c435805ba50 1-2,4,9,12-16,21
+index.html
+  s_cf4188f9fe2b44::t_b10c435805ba50 10
+game.js
+  s_cf4188f9fe2b44::t_b10c435805ba50 44,100
+road.js
+  s_cf4188f9fe2b44::t_b10c435805ba50 83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "59f9b910c93c266599ec224305ba11c82c814503",
+  "prompts": {},
+  "sessions": {
+    "s_cf4188f9fe2b44": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b37-6837-7a00-8003-312da156c795",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_b10c435805ba50": 32
+  }
+}
